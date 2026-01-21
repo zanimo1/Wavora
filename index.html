@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وافورا | منصة الترفيه العائلي الأولى</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #10b981; /* أخضر أقل إجهاداً للعين */
+            --primary-light: rgba(16, 185, 129, 0.15);
+            --primary-glow: rgba(16, 185, 129, 0.25);
+            --accent: #0ea271;
+            --bg-dark: #0f1219; /* خلفية أغمق للراحة البصرية */
+            --bg-darker: #0a0d14;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-main: #e5e7eb; /* نص أفتح للراحة البصرية */
+            --text-dim: #94a3b8; /* رمادي أفتح */
+            --text-light: #cbd5e1;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        /* الأساسيات */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            overflow-x: hidden; 
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* تأثير التدرج الأخضر للخلفية */
+        .gradient-background {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .gradient-1 {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            filter: blur(60px);
+        }
+        
+        .gradient-2 {
+            position: absolute;
+            bottom: 10%;
+            left: 5%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+            filter: blur(50px);
+        }
+        
+        .gradient-3 {
+            position: absolute;
+            top: 60%;
+            left: 20%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        /* حركات الظهور */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animate { animation: fadeInUp 0.8s ease forwards; }
+        .float { animation: float 5s ease-in-out infinite; }
+        .pulse { animation: pulse 3s ease-in-out infinite; }
+
+        /* --- الهيدر (بسيط وأنيق) --- */
+        header {
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 100;
+            padding: 20px 8%; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 18, 25, 0.7); 
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 15px 8%;
+            background: rgba(15, 18, 25, 0.9);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+            color: var(--text-main); 
+            font-weight: 900; 
+            font-size: 1.4rem; 
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-3px);
+        }
+        
+        .logo i { 
+            color: var(--primary); 
+            font-size: 1.8rem; 
+            filter: drop-shadow(0 0 10px var(--primary-glow)); 
+        }
+        
+        .logo-img {
+            height: 35px;
+            object-fit: contain;
+            filter: brightness(1.1);
+            margin-right: 10px;
+        }
+
+        /* --- قسم الهيرو --- */
+        .hero {
+            padding: 180px 8% 120px; 
+            display: flex; 
+            align-items: center; 
+            gap: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .hero-text { 
+            flex: 1; 
+            z-index: 2;
+        }
+        
+        .hero-text h1 { 
+            font-size: 3.2rem; 
+            line-height: 1.15; 
+            margin-bottom: 25px; 
+            font-weight: 900; 
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+        
+        .hero-text h1 span { 
+            color: var(--primary); 
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        
+        .hero-text p { 
+            font-size: 1.15rem; 
+            color: var(--text-dim); 
+            margin-bottom: 40px; 
+            max-width: 550px;
+            font-weight: 400;
+        }
+
+        .download-group { 
+            display: flex; 
+            gap: 25px; 
+            flex-wrap: wrap; 
+            align-items: center; 
+        }
+        
+        .btn-main {
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            background: linear-gradient(135deg, var(--primary), #0ea271);
+            color: #fff; 
+            padding: 18px 40px; 
+            border-radius: 16px; 
+            text-decoration: none;
+            font-weight: 700; 
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-main:hover { 
+            transform: translateY(-8px) scale(1.03); 
+            box-shadow: 0 20px 40px var(--primary-glow); 
+            background: linear-gradient(135deg, #12c48a, var(--primary));
+        }
+        
+        .btn-main:active {
+            transform: translateY(-4px) scale(1.01);
+        }
+
+        .version-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .version-label {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .version-details {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-img { 
+            flex: 1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .phone-mockup {
+            width: 280px; 
+            height: 580px; 
+            background: linear-gradient(145deg, #1a1f2a, #151922);
+            border: 12px solid #1e232e; 
+            border-radius: 50px; 
+            overflow: hidden; 
+            position: relative;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.03),
+                inset 0 2px 5px rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        
+        .phone-mockup:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(16, 185, 129, 0.2),
+                inset 0 2px 5px rgba(255, 255, 255, 0.05);
+        }
+        
+        .phone-mockup img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 50px;
+            height: 5px;
+            background: #2d3440;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        /* --- المميزات (Cards) --- */
+        .section-padding { 
+            padding: 120px 8%; 
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-main);
+        }
+        
+        .section-subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 70px;
+            text-align: center;
+            line-height: 1.7;
+        }
+        
+        .grid-features { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-top: 30px; 
+        }
+        
+        .card {
+            background: var(--bg-card); 
+            border: 1px solid var(--border); 
+            padding: 40px 35px;
+            border-radius: 24px; 
+            transition: var(--transition); 
+            backdrop-filter: blur(10px);
+            text-align: right;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.03), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .card:hover { 
+            border-color: var(--primary); 
+            transform: translateY(-15px); 
+            background: rgba(255, 255, 255, 0.04); 
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card i { 
+            font-size: 2.8rem; 
+            color: var(--primary); 
+            margin-bottom: 25px; 
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .card:hover i {
+            transform: scale(1.1);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* --- الصور (Screenshots) --- */
+        .screenshot-container { 
+            display: flex; 
+            gap: 25px; 
+            overflow-x: auto; 
+            padding: 40px 0; 
+            scrollbar-width: none; 
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .screenshot-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .screen-card { 
+            min-width: 220px; 
+            height: 420px; 
+            border-radius: 25px; 
+            border: 2px solid var(--border); 
+            transition: var(--transition); 
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .screen-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .screen-card:hover { 
+            transform: translateY(-10px) scale(1.03); 
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(16, 185, 129, 0.15);
+        }
+        
+        .screen-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- الأسئلة الشائعة --- */
+        .faq-box { 
+            max-width: 900px; 
+            margin: 50px auto 20px; 
+            text-align: right; 
+        }
+        
+        .faq-item { 
+            background: var(--glass); 
+            margin-bottom: 15px; 
+            border-radius: 20px; 
+            padding: 28px 32px; 
+            border: 1px solid var(--border); 
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.03);
+            transform: translateX(-5px);
+        }
+        
+        .faq-item h4 { 
+            color: var(--text-main); 
+            margin-bottom: 12px; 
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+        
+        .faq-item h4 i {
+            color: var(--primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover h4 i {
+            transform: rotate(15deg);
+        }
+        
+        .faq-item p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, margin-top 0.3s ease;
+        }
+        
+        .faq-item.active p {
+            max-height: 300px;
+            margin-top: 15px;
+        }
+
+        /* --- قسم التحميل --- */
+        .download-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(15, 18, 25, 0.9));
+            border-radius: 30px;
+            padding: 80px 40px;
+            margin: 80px auto;
+            max-width: 900px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .download-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* --- الفوتر --- */
+        footer { 
+            background: var(--bg-darker); 
+            padding: 100px 8% 50px; 
+            border-top: 1px solid var(--border); 
+            margin-top: 100px;
+            position: relative;
+        }
+        
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 60px; 
+            margin-bottom: 70px; 
+        }
+        
+        .footer-col h4 { 
+            margin-bottom: 25px; 
+            color: var(--primary); 
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .social-links { 
+            display: flex; 
+            gap: 15px; 
+            margin-top: 25px; 
+        }
+        
+        .social-links a { 
+            color: var(--text-dim); 
+            font-size: 1.4rem; 
+            transition: var(--transition); 
+            background: rgba(255, 255, 255, 0.05);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        
+        .social-links a:hover { 
+            color: var(--primary); 
+            transform: translateY(-5px);
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+        
+        .footer-links li {
+            margin-bottom: 16px;
+            transition: var(--transition);
+            padding-right: 10px;
+            position: relative;
+        }
+        
+        .footer-links li::before {
+            content: '›';
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .footer-links li:hover {
+            color: var(--text-light);
+            transform: translateX(-5px);
+            cursor: pointer;
+        }
+        
+        .footer-links li:hover::before {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center; 
+            color: #64748b; 
+            font-size: 0.85rem; 
+            border-top: 1px solid var(--border); 
+            padding-top: 30px; 
+            line-height: 1.6;
+        }
+
+        /* --- Gardien Shadow الأخضر --- */
+        .gardien-shadow {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to top, rgba(16, 185, 129, 0.1), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* التجاوب */
+        @media (max-width: 1100px) {
+            .hero { 
+                flex-direction: column; 
+                text-align: center; 
+                padding-top: 160px; 
+                gap: 50px;
+            }
+            
+            .hero-text h1 { 
+                font-size: 2.8rem; 
+            }
+            
+            .hero-text p { 
+                margin: 0 auto 40px; 
+            }
+            
+            .download-group { 
+                justify-content: center; 
+            }
+            
+            .screenshot-container { 
+                justify-content: flex-start; 
+                padding: 20px; 
+            }
+            
+            .section-title { 
+                font-size: 2.2rem; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 18px 5%;
+            }
+            
+            .logo span {
+                font-size: 1.2rem;
+            }
+            
+            .hero { 
+                padding: 150px 5% 80px;
+            }
+            
+            .hero-text h1 { 
+                font-size: 2.4rem; 
+            }
+            
+            .btn-main { 
+                padding: 16px 30px; 
+                font-size: 0.95rem;
+            }
+            
+            .section-padding { 
+                padding: 80px 5%; 
+            }
+            
+            .grid-features { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .card { 
+                padding: 35px 25px; 
+            }
+            
+            .download-section { 
+                padding: 60px 25px; 
+                margin: 60px auto;
+            }
+            
+            .faq-item { 
+                padding: 22px 25px; 
+            }
+            
+            .phone-mockup {
+                width: 250px;
+                height: 520px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h1 { 
+                font-size: 2rem; 
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .download-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .version-info {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- تأثيرات التدرج الأخضر للخلفية -->
+    <div class="gradient-background">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+    
+    <!-- Gardien Shadow الأخضر -->
+    <div class="gardien-shadow"></div>
+
+    <header id="mainHeader">
+        <a href="#" class="logo">
+            <i class="fas fa-play-circle"></i>
+            <span>وافـــــــورا</span>
+            <img src="https://k.top4top.io/p_36735d8jo1.png" alt="وافورا لوغو " class="logo-img">
+        </a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text animate">
+            <h1>عالم الترفيه في <span>جيبك</span></h1>
+            <p>استمتع بمشاهدة أحدث الأفلام والمسلسلات والأنمي بجودة عالية. محتوى مترجم، مدبلج، وآمن تماماً لجميع أفراد العائلة العربية. تجربة مشاهدة استثنائية تجمع بين الجودة، السرعة، والأمان.</p>
+            <div class="download-group">
+                <a href="https://apk.e-droid.net/apk/app3821209-5muwyn.apk?v=7" class="btn-main" download>
+                    <i class="fab fa-android"></i>
+                    تحميل التطبيق الآن
+                </a>
+                <div class="version-info">
+                    <div class="version-label">الإصدار المستقر 2.1</div>
+                    <div class="version-details">
+                        <span>حجم الملف: 24 ميجابايت</span>
+                        <span>•</span>
+                        <span>تم التحديث: ٢٠٢٦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-img animate float" style="animation-delay: 0.2s;">
+            <div class="phone-mockup">
+                <img src="https://b.top4top.io/p_36735aey01.png" alt="App Screen">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">لماذا تختار <span style="color: var(--primary);">وافورا ؟</span></h2>
+        <p class="section-subtitle">نقدم لك تجربة مشاهدة استثنائية تجمع بين الجودة، السرعة، والأمان للعائلة العربية. كل شيء مصمم لراحتك وتسلية أسرتك.</p>
+        <div class="grid-features">
+            <div class="card animate">
+                <i class="fas fa-shield-alt"></i>
+                <h3>محتوى آمن وعائلي</h3>
+                <p>نقوم بفلترة المحتوى لضمان تجربة مشاهدة تناسب القيم العربية والأسرة. جميع الأعمال مراجعة بعناية فائقة.</p>
+            </div>
+            <div class="card animate" style="animation-delay: 0.1s;">
+                <i class="fas fa-cloud-download-alt"></i>
+                <h3>تحميل للمشاهدة لاحقاً</h3>
+                <p>حمل حلقاتك المفضلة وشاهدها في أي وقت حتى بدون اتصال بالإنترنت. سهل التحميل والتنظيم والوصول.</p>
+            </div>
+            <div class="card animate" style="animation-delay: 0.2s;">
+                <i class="fas fa-bolt"></i>
+                <h3>سرعة فائقة</h3>
+                <p>سيرفرات فائقة السرعة تضمن لك عدم التقطيع حتى مع سرعات الإنترنت الضعيفة. تشغيل فوري دون انتظار.</p>
+            </div>
+            <div class="card animate" style="animation-delay: 0.3s;">
+                <i class="fas fa-crown"></i>
+                <h3>محتوى حصري</h3>
+                <p>نوفر مجموعة كبيرة من الأعمال الحصرية التي لا تجدها على المنصات الأخرى. دائمًا لدينا الجديد والمميز.</p>
+            </div>
+            <div class="card animate" style="animation-delay: 0.4s;">
+                <i class="fas fa-eye"></i>
+                <h3>راحة للعين</h3>
+                <p>وضع الليل المدمج وتصميم مريح للعين يقلل الإجهاد البصري حتى في جلسات المشاهدة الطويلة.</p>
+            </div>
+            <div class="card animate" style="animation-delay: 0.5s;">
+                <i class="fas fa-heart"></i>
+                <h3>مخصص لك</h3>
+                <p>توصيات ذكية تعرف ذوقك وتقدم لك محتوى يناسب تفضيلاتك الشخصية بناءً على مشاهداتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(16, 185, 129, 0.02);">
+        <h2 class="section-title">لقطات من داخل التطبيق</h2>
+        <p class="section-subtitle">تصميم بديهي وسهل الاستخدام يوفر لك تجربة مشاهدة مريحة وسلسة. واجهة مستخدم عصرية ومتطورة.</p>
+        <div class="screenshot-container">
+            <div class="screen-card">
+                <img src="https://i.top4top.io/p_3673j5vgy1.png" alt="واجهة الرئيسية">
+            </div>
+            <div class="screen-card">
+                <img src="https://l.top4top.io/p_367357zho1.png" alt="قائمة الأفلام">
+            </div>
+            <div class="screen-card">
+                <img src="https://c.top4top.io/p_3673bjmbs1.png" alt="مشغل الفيديو">
+            </div>
+            <div class="screen-card">
+                <img src="https://e.top4top.io/p_3673atw9a1.png" alt="قائمة التحميلات">
+            </div>
+            <div class="screen-card">
+                <img src="https://l.top4top.io/p_3673svuwq1.png" alt="الإعدادات">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <p class="section-subtitle">إجابات على أكثر الاستفسارات شيوعاً من مستخدمينا. اضغط على أي سؤال لرؤية الإجابة.</p>
+        <div class="faq-box">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> هل التطبيق مجاني بالكامل؟</h4>
+                <p>نعم، تطبيق وافورا يوفر جميع خدماته بشكل مجاني تماماً لجميع المستخدمين. لا يوجد اشتراكات أو مدفوعات خفية. نحن نؤمن بأن الترفيه الجيد يجب أن يكون متاحاً للجميع.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> هل يدعم التطبيق أجهزة التلفاز (Android TV)؟</h4>
+                <p>نعم، النسخة الحالية متوافقة مع الهواتف، التابلت، وأجهزة Android TV والشاشات الذكية. يمكنك التمتع بالتجربة على شاشة كبيرة مع واجهة مخصصة للتلفاز.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> هل توفرون أعمالاً حصرية؟</h4>
+                <p>نعم، نحن نتفاوض مع منتجين وموزعين لتقديم أعمال حصرية للمستخدم العربي. أغلب المسلسلات والأفلام الجديدة تكون متاحة لدينا حصرياً قبل غيرها. لدينا مكتبة ضخمة تنمو يومياً.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> هل المحتوى محدث باستمرار؟</h4>
+                <p>نعم، فريقنا يعمل على مدار الساعة لإضافة أحدث الإصدارات فور نزولها. عادةً ما تكون الحلقات الجديدة متاحة خلال ساعات من عرضها. نحرص على أن تكون دائماً في الصدارة.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> ما هي جودة الفيديو المتاحة؟</h4>
+                <p>نوفر درجات جودة متعددة تصل حتى 4K لبعض المحتويات، مع خيار تعديل الجودة تلقائياً حسب سرعة اتصالك بالإنترنت. أيضاً نقدم خاصية توفير البيانات للمستخدمين الذين لديهم اتصال محدود.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <h4><i class="far fa-question-circle"></i> هل التطبيق آمن للاستخدام؟</h4>
+                <p>نعم، التطبيق آمن تماماً وخالي من أي برمجيات خبيثة. نحن لا نجمع أي بيانات شخصية ولا نطلب أي صلاحيات غير ضرورية. يمكنك التحقق من ذلك عبر أي أداة فحص للأمان.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="section-padding">
+        <div class="download-section">
+            <h2 class="section-title" style="margin-bottom: 15px; color: var(--text-main);">ابدأ تجربتك المجانية اليوم</h2>
+            <p class="section-subtitle" style="margin-bottom: 40px;">انضم لأكثر من مليون مستخدم عربي يثقون بنا. تحميل سريع وآمن.</p>
+            <a href="https://apk.e-droid.net/apk/app3821209-5muwyn.apk?v=7" class="btn-main pulse" download style="margin: 0 auto; width: fit-content; padding: 20px 50px; font-size: 1.1rem;">
+                <i class="fab fa-android"></i>
+                تحميل APK الآن (الإصدار 2.1)
+            </a>
+            <p style="color: var(--text-dim); margin-top: 30px; font-size: 0.9rem; line-height: 1.6;">
+                <i class="fas fa-shield-alt" style="color: var(--primary); margin-left: 5px;"></i>
+                سيبدأ التحميل تلقائياً. التطبيق آمن وخالي من الفيروسات. حجم الملف: 24 ميجابايت.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 25px; display: inline-flex; align-items: center;">
+                    <i class="fas fa-play-circle"></i>
+                    <span style="margin-right: 10px;">وافــــــورا</span>
+                </a>
+                <p style="color: var(--text-dim); font-size: 1rem; line-height: 1.8; max-width: 300px;">
+                    الوجهة الأولى لعشاق السينما والأنمي في العالم العربي. نقدم لك الأفضل بجودة عالية، سرعة، وخصوصية تامة. تصميم مريح للعين يلبي جميع احتياجاتك.
+                </p>
+                <div class="social-links">
+                    <a href="https://t.me/wavoraaa" title="تيليجرام"><i class="fab fa-telegram"></i></a>
+                    <a href="https://www.youtube.com/@OddVerse-1" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    <a href="#" title="تيك توك"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" title="تويتر"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li>سياسة الخصوصية</li>
+                    <li>اتفاقية الاستخدام</li>
+                    <li>اتصل بنا</li>
+                    <li>الدعم الفني</li>
+                    <li>عن وافورا</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>فئات المحتوى</h4>
+                <ul class="footer-links">
+                    <li>أفلام عربية</li>
+                    <li>أفلام أجنبية</li>
+                    <li>مسلسلات تركية</li>
+                    <li>أنمي وكارتون</li>
+                    <li>وثائقيات</li>
+                    <li>برامج تلفزيونية</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul class="footer-links">
+                    <li>مركز المساعدة</li>
+                    <li>الشروط والأحكام</li>
+                    <li>الأسئلة الشائعة</li>
+                    <li>الإبلاغ عن مشكلة</li>
+                    <li>اقتراح محتوى</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            حقوق النشر © 2026 وافورا. تم التصميم بكل حب للمستخدم العربي.<br>
+            جميع الحقوق محفوظة. هذا الموقع هو لأغراض تعليمية وتجريبية.
+        </div>
+    </footer>
+
+    <script>
+        // تأثير التمرير على الهيدر
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // تفعيل/إلغاء تفعيل الأسئلة الشائعة
+        function toggleFAQ(element) {
+            // إغلاق جميع العناصر الأخرى
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // تفعيل/إلغاء تفعيل العنصر المحدد
+            element.classList.toggle('active');
+        }
+        
+        // تفعيل أول سؤال عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstFAQ = document.querySelector('.faq-item');
+            if (firstFAQ) {
+                firstFAQ.classList.add('active');
+            }
+            
+            // تأثيرات الظهور التدريجي للعناصر
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر المتحركة
+            document.querySelectorAll('.animate').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
